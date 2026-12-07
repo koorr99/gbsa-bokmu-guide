@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBSA 복무 길잡이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly in-house work tool, the GBSA mascots as guides
+   IDEA a 복무 처방전 handed over by the mascot: conditions in, a list of what you may use out
+   PICTURE the live result: big count on a pale-blue field with the megaphone mascot, dated deadline strip
+   COLOUR mascot blue #2b5ce6 band and accents, ear-blue #dbe5ff fields, lime #8cc63f dots; night navy
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT blue header band with waving mascot; laptop: form left, results right; phone: title, result, form, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#0f1a33,#eef2ff);--sub:light-dark(#4e5a75,#a9b4d0);--line:light-dark(#d9e1f2,#24304f);--blue:light-dark(#2b5ce6,#6f95ff);--blueDk:light-dark(#1c3fae,#9db6ff);--onBlue:light-dark(#ffffff,#0b1020);--mint:light-dark(#e3ebff,#16224a);--mintInk:light-dark(#163a9e,#c9d7ff);--panel:light-dark(#f4f7ff,#111933);--lime:#8cc63f;--off:light-dark(#98a1b5,#5d6680)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;max-width:56ch}
+.hero{background:var(--blue);color:var(--onBlue);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hero .txt{padding-bottom:clamp(24px,3.5vw,44px)}
+.hero .tag{display:inline-block;font-size:14px;font-weight:500;background:var(--onBlue);color:var(--blue);padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.hero img{display:block;width:clamp(120px,15vw,190px);height:auto;margin-bottom:-14px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.ask{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:32px}
+.ask img{width:72px;height:auto;flex:none}
+.ask p{margin:0;font-size:15px}
+.ask b,.ask span{display:block}
+.contact{margin-top:4px;font-weight:500;color:var(--blueDk)}
+[data-t]{white-space:pre-line}
+[data-t][hidden]{display:none!important}
+.notice{display:inline-block;margin:14px 0 0;padding:8px 14px;border-radius:10px;background:var(--onBlue);color:var(--blueDk);font-size:15px;font-weight:500}
+.adm{position:fixed;inset:auto 16px 16px auto;z-index:20;width:min(420px,calc(100vw - 32px));max-height:min(80vh,720px);overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--blue);border-radius:16px;padding:18px;box-shadow:0 16px 40px rgba(15,26,51,.25)}
+.adm[hidden]{display:none}
+.adm h2{font-size:18px;margin:0 0 4px}
+.adm label{display:block;font-size:13px;color:var(--sub);margin-top:12px}
+.adm textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical;min-height:44px}
+.app{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.form h2{font-size:17px;margin:0 0 12px}
+.sec+.sec{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label.f{display:block;font-size:14px;color:var(--sub);margin-bottom:10px}
+label.f span{display:block;margin-bottom:4px}
+input[type=date],input[type=number],select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:9px 10px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--blueDk);outline-offset:2px}
+.ck{display:flex;gap:8px;align-items:center;font-size:15px;min-height:36px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.cg+.cg{margin-top:12px}
+.cg h3{font-size:13px;font-weight:500;color:var(--sub);margin:0 0 6px}
+.cg[hidden],.chip[hidden],.ck[hidden]{display:none}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:999px;font-size:15px;background:var(--bg);cursor:pointer}
+.chip input:checked+span{background:var(--blue);color:var(--onBlue);border-color:var(--blue)}
+.chip span:hover{border-color:var(--blue)}
+.sub{margin-top:12px;padding:12px;border-left:3px solid var(--blue);background:var(--bg);border-radius:0 8px 8px 0}
+.sub[hidden]{display:none}
+.sub b{display:block;font-size:14px;margin-bottom:8px}
+.kid{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:8px}
+.kid .info{grid-column:1/-1;font-size:13px;color:var(--sub);margin-top:-4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blueDk);cursor:pointer}
+button:hover{background:var(--mint)}
+button.x{min-width:44px;padding:0}
+button.solid{background:var(--blue);color:var(--onBlue)}
+button.solid:hover{background:var(--blueDk)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+.sum{background:var(--mint);color:var(--mintInk);border-radius:18px;padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.sum{align-items:stretch}
+.sl{display:flex;flex-direction:column;max-width:260px}
+.sl img{width:clamp(150px,17vw,220px);height:auto;margin:auto 0 -8px -10px;padding-top:14px}
+.big{font-size:clamp(56px,8vw,88px);font-weight:700;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.big small{font-size:20px;font-weight:500;letter-spacing:0;margin-left:4px}
+.sumtxt{font-size:15px;margin-top:8px}
+.dl h3{font-size:15px;margin:0 0 8px}
+.dl ol{list-style:none;margin:0;padding:0}
+.dl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--mintInk) 25%,transparent);font-size:15px;align-items:baseline}
+.dl .dt{font-weight:700;white-space:nowrap}
+.dl .dd::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:5px;vertical-align:1px}
+.dl .dd{white-space:nowrap;font-size:13px}
+.dl .empty{font-size:14px;display:flex!important;gap:10px;align-items:center;border-top:0!important}
+.dl .empty img{width:64px;height:auto;flex:none}
+.grp{margin-top:26px}
+.grp h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.grp h2::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--mint);flex:none}
+.grp>p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.card:not(.off):hover{border-color:var(--blue)}
+.card.off{color:var(--off)}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ch h4{font-size:17px;margin:0}
+.days{font-weight:700;font-size:20px;white-space:nowrap;color:var(--blueDk)}
+.card.off .days{color:inherit}
+.bd{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;margin:6px 6px 0 0;white-space:nowrap}
+.bd.pay{background:var(--blue);color:var(--onBlue);border-color:transparent}
+.card dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.card dt{color:var(--sub);white-space:nowrap}
+.card dd{margin:0}
+.warn{margin:10px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--panel)}
+.ref{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.foot{font-size:13px;color:var(--sub);margin-top:14px}
+.bar{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.res{order:-1}.bar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;background:var(--blue);color:var(--onBlue);padding:10px max(4vw,16px);font-size:15px}.bar a{color:var(--onBlue);font-weight:700}}
+@media(max-width:560px){.sum{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.hero img{width:104px}.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;max-width:none;column-gap:8px}.sl img{grid-column:2;grid-row:1/3;width:112px;margin:0;padding:0;align-self:center}.hero .txt{padding-bottom:20px}}
+@media(prefers-reduced-motion:no-preference){.hero img{animation:wave 3s ease-in-out infinite;transform-origin:50% 100%}@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) translateY(-3px)}}.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<div class="txt"><span class="tag" data-t="tag">경기도경제과학진흥원 복무 안내</span>
+<h1 data-t="title">GBSA 복무 길잡이</h1>
+<p class="lead" data-t="lead">내 조건과 지금 상황을 고르면 쓸 수 있는 휴가·휴직·단축근무를 일수, 사용 기한, 증빙서류까지 정리해 드려요. 입력값은 어디에도 저장되지 않아요.</p>
+<p class="notice" data-t="notice" hidden></p></div>
+<img src="img/wave.webp" alt="손을 흔드는 GBSA 캐릭터" width="405" height="520">
+</div></header>
+
+<main class="band"><div class="wrap app">
+<form class="form" id="f" autocomplete="off">
+<div class="sec">
+<h2>1. 기본 정보</h2>
+<div class="row">
+<label class="f"><span>입사일</span><input type="date" id="hire"></label>
+<label class="f"><span>기준일</span><input type="date" id="ref"></label>
+</div>
+<div class="f" style="margin-bottom:6px"><span style="display:block;font-size:14px;color:var(--sub);margin-bottom:6px">혼인 상태</span>
+<div class="chips" role="radiogroup" aria-label="혼인 상태"><label class="chip"><input type="radio" name="mar" id="mar_s" value="single"><span>미혼</span></label><label class="chip"><input type="radio" name="mar" id="mar_m" value="married"><span>기혼</span></label></div></div>
+<label class="ck"><input type="checkbox" id="o55"> 만 55세 이상이에요</label>
+</div>
+
+<div class="sec">
+<h2>2. 자녀</h2>
+<div id="kids"></div>
+<div class="tools" style="margin-top:4px"><button type="button" id="addKid">자녀 추가</button></div>
+<label class="ck" style="margin-top:8px"><input type="checkbox" id="single"> 한부모 가족이에요</label>
+<label class="ck" id="coupleRow"><input type="checkbox" id="couple"> 배우자도 경과원 직원이에요</label>
+</div>
+
+<div class="sec">
+<h2>3. 지금 상황 (여러 개 선택)</h2>
+<div id="chips"></div>
+
+<div class="sub" data-for="marry" hidden><b>결혼</b>
+<div class="row"><label class="f"><span>누구 결혼</span><select id="mWho"><option value="self">본인</option><option value="kid">자녀</option></select></label>
+<label class="f"><span>결혼식일(또는 혼인신고일)</span><input type="date" id="mDate"></label></div>
+<label class="ck"><input type="checkbox" id="mFar"> 장소가 왕복 8시간 이상 걸려요</label></div>
+
+<div class="sub" data-for="death" hidden><b>가족 사망</b>
+<label class="f"><span>돌아가신 분</span><select id="dRel"></select></label>
+<label class="f"><span>사망일</span><input type="date" id="dDate"></label>
+<label class="ck"><input type="checkbox" id="dFar"> 장례식장이 왕복 8시간 이상 걸려요</label></div>
+
+<div class="sub" data-for="preg" hidden><b>본인 임신·출산</b>
+<div class="row"><label class="f"><span>단계</span><select id="pStage"><option value="preg">임신 중</option><option value="post">출산 후 1년 미만</option></select></label>
+<label class="f"><span>현재 임신 주수</span><input type="number" id="pWeek" min="1" max="42" inputmode="numeric"></label></div>
+<label class="ck"><input type="checkbox" id="pMulti"> 다태아(쌍둥이 이상)</label>
+<label class="ck"><input type="checkbox" id="pRisk"> 고위험 임신 또는 조산·유산 위험 진단</label>
+<label class="ck"><input type="checkbox" id="p40"> 만 40세 이상</label>
+<label class="ck"><input type="checkbox" id="pLoss"> 유산·사산 경험 있음</label></div>
+
+<div class="sub" data-for="spouse" hidden><b>배우자 임신·출산</b>
+<label class="f"><span>출산(예정)일</span><input type="date" id="sDue"></label>
+<label class="ck"><input type="checkbox" id="sRisk"> 배우자가 유산·조산 위험 진단을 받았어요</label></div>
+
+<div class="sub" data-for="adopt" hidden><b>입양</b>
+<label class="f"><span>입양 허가(신고)일</span><input type="date" id="aDate"></label></div>
+
+<div class="sub" data-for="infert" hidden><b>난임치료</b>
+<div class="row"><label class="f"><span>시술받는 사람</span><select id="iWho"><option value="self">본인</option><option value="sp" data-need="m">배우자</option></select></label>
+<label class="f"><span>시술 종류</span><select id="iProc"></select></label></div></div>
+
+<div class="sub" data-for="loss" hidden><b>유산·사산</b>
+<div class="row"><label class="f"><span>해당자</span><select id="lWho"><option value="self">본인</option><option value="sp" data-need="m">배우자</option></select></label>
+<label class="f"><span>임신 주수</span><input type="number" id="lWeek" min="1" max="42" inputmode="numeric"></label></div>
+<label class="f"><span>유산·사산일</span><input type="date" id="lDate"></label></div>
+
+<div class="sub" data-for="care" hidden><b>가족 돌봄(질병·사고·노령)</b>
+<label class="f"><span>돌볼 가족</span><select id="cRel"><option value="parent">부모</option><option value="inlaw" data-need="m">배우자의 부모</option><option value="spouse" data-need="m">배우자</option><option value="child">자녀</option><option value="gchild">손자녀</option><option value="grand">조부모·외조부모</option><option value="sib">형제자매</option></select></label>
+<label class="f"><span>필요한 돌봄</span><select id="cNeed"><option value="short">며칠 정도</option><option value="long">한 달 이상 쉬어야 함</option><option value="part">일하면서 시간을 줄여 돌봄</option></select></label></div>
+
+<div class="sub" data-for="kidev" hidden><b>자녀 일정</b>
+<label class="f"><span>사유</span><select id="kWhy"><option value="event">학교·어린이집 행사, 학부모 상담</option><option value="clinic">병원 진료·검진·예방접종 동행</option><option value="closed">방학·휴원·휴교·등원 중지</option></select></label></div>
+
+<div class="sub" data-for="sick" hidden><b>본인 질병·부상</b>
+<div class="row"><label class="f"><span>원인</span><select id="kType"><option value="gen">업무 외</option><option value="work">업무상 재해(승인)</option></select></label>
+<label class="f"><span>올해 병가 누계(이번 포함, 일)</span><input type="number" id="kTotal" min="0" max="400" inputmode="numeric"></label></div>
+<label class="ck"><input type="checkbox" id="kLong"> 이번에 한 번에 7일 이상 쉬어요</label></div>
+
+<div class="sub" data-for="hday" hidden><b>휴일근무·해외출장</b>
+<label class="f"><span>대체휴무 사유가 끝난 날</span><input type="date" id="hDate"></label></div>
+</div>
+
+<div class="tools"><button type="button" id="reset">모두 지우기</button><button type="button" id="sample">예시 다시 넣기</button></div>
+<p class="note" id="sampleNote">처음 열면 예시 값이 들어 있어요.</p>
+</form>
+
+<section class="res" id="results" aria-live="polite">
+<div class="sum">
+<div class="sl"><div class="big" id="cnt">0<small>개</small></div><div class="sumtxt" id="sumtxt"></div><img src="img/shout.webp" alt="확성기로 알려주는 GBSA 캐릭터" width="541" height="460"></div>
+<div class="dl"><h3>다가오는 날짜</h3><ol id="dl"></ol></div>
+</div>
+<div class="tools"><button type="button" class="solid" id="copy">결과 텍스트 복사</button><span class="note" id="copied" style="margin:0"></span></div>
+<div id="out"></div>
+<div class="ask"><img src="img/think.webp" alt="고민하는 GBSA 캐릭터" width="440" height="460"><p><b data-t="askTitle">헷갈리면 인사총무팀에 물어보세요.</b><span data-t="askBody">규정 해석이 애매한 경우, 결과 텍스트를 복사해서 같이 보내면 빨라요.</span><span class="contact" data-t="contact" hidden></span></p></div>
+<p class="foot" data-t="footer">기준: 경기도경제과학진흥원 복무처리지침(2026. 9. 18. 시행), 일·가정 양립 및 복무 매뉴얼. 두 자료가 다르면 지침을 따랐어요. 연차·근속휴가·부모휴가·가족돌봄휴가 등 연 단위 휴가는 회계연도(1월 1일 생성, 12월 31일 소멸) 기준이에요. 결혼·사망·출산처럼 사유가 생길 때 주는 휴가는 사유 발생일 기준이고요. 휴가 일수는 토요일·공휴일을 빼고 셉니다(연속 30일 이상이면 포함). 실제 승인은 복무관리의 장과 인사총무팀(시설운영직은 시설운영팀) 판단에 따르며, 그룹웨어 공지와 최신 서식을 함께 확인하세요.</p>
+</section>
+</div></main>
+<aside class="adm" id="adm" hidden aria-label="안내 문구 편집">
+<h2>안내 문구 편집</h2>
+<p class="note" style="margin-top:0">고치는 대로 화면에 미리 보여요. 여기서는 저장되지 않으니, 다 고친 뒤 "설정 파일 내용 복사"를 눌러 site-text.js에 붙여넣으세요.</p>
+<div id="admF"></div>
+<div class="tools"><button type="button" class="solid" id="admCopy">설정 파일 내용 복사</button><button type="button" id="admReset">처음 값으로</button><button type="button" id="admClose">닫기</button></div>
+<p class="note" id="admMsg"></p>
+</aside>
+<div class="bar" id="bar"><span id="barTxt"></span><a href="#results">결과 보기</a></div>
+
+<script src="site-text.js"></script>
+<script src="rules.js"></script>
+<script>if(!window.RULES){document.body.insertAdjacentHTML('afterbegin','<div role="alert" style="background:#b42318;color:#fff;padding:16px max(4vw,16px);font-size:16px;line-height:1.5"><b>규정 파일(rules.js)을 읽지 못했어요.</b><br>최근 수정에서 따옴표·쉼표·괄호가 지워졌을 수 있어요. GitHub에서 rules.js의 History를 열어 직전 버전으로 되돌려 주세요.</div>');throw new Error('rules.js 오류')}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DAY=864e5,WD='일월화수목금토';
+/* [key, label, need]  need: m=기혼만, k=자녀 있을 때만 */
+const CG=[['가족 경조사',[['marry','결혼'],['death','가족 사망']]],
+['임신·출산·육아',[['preg','본인 임신·출산'],['spouse','배우자 임신·출산','m'],['infert','난임치료'],['loss','유산·사산'],['adopt','입양'],['kidev','자녀 행사·진료·휴교','k']]],
+['돌봄·건강',[['care','가족 돌봄'],['sick','본인 질병·부상']]],
+['근무 방식·기타',[['time','출퇴근 시간 조정·단축근무'],['study','학업·자기개발'],['gong','예비군·투표·검진 등'],['hday','휴일근무·해외출장'],['away','장기 개인 사유']]]];
+
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const addY=(d,n)=>new Date(d.getFullYear()+n,d.getMonth(),d.getDate());
+const addM=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
+let REF=new Date();
+const fd=d=>`${d.getFullYear()!=REF.getFullYear()?d.getFullYear()+'. ':''}${d.getMonth()+1}. ${d.getDate()}.(${WD[d.getDay()]})`;
+const yrs=(a,b)=>{let y=b.getFullYear()-a.getFullYear();if(b.getMonth()<a.getMonth()||(b.getMonth()==a.getMonth()&&b.getDate()<a.getDate()))y--;return y};
+const mons=(a,b)=>{let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;return m};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=window.RULES;
+const DREL=R.사망.map(x=>[x.관계,x.일수,x.탈상?1:0,x.기혼만?'m':'']);
+const PROC={self:R.난임시술.map(x=>[x.코드,x.이름,x.일수]),sp:R.난임시술.filter(x=>x.배우자동행).map(x=>[x.코드,x.이름,x.일수])};
+const PROCNOTE=Object.fromEntries(R.난임시술.map(x=>[x.코드,x.날짜]));
+const E=R.경조사,BP=R.출산전후휴가,SB=R.배우자출산휴가,PL=R.부모휴가,PK=R.육아휴직,PS=R.육아기단축,CL=R.가족돌봄휴가,SK=R.병가,PR=R.임신기단축,PC=R.정기검진,M6N=R.단축근무_필요근속개월;
+const lossN=w=>{if(!w)return 0;const r=R.유산사산.find(x=>w<=x.최대주수);return r?r.일수:R.유산사산[R.유산사산.length-1].일수};
+const lossTxt=()=>{let lo=1;return R.유산사산.map((x,i)=>{const t=i==R.유산사산.length-1?`${lo}주 이상 ${x.일수}일`:i==0?`${x.최대주수}주 이내 ${x.일수}일`:`${lo}~${x.최대주수}주 ${x.일수}일`;lo=x.최대주수+1;return t}).join(', ')};
+const tenureTxt=R.근속휴가.map(x=>`${x[0]==R.근속휴가[0][0]?'만 ':''}${x[0]}년 ${x[1]}일`).join(', ');
+const parentDays=n=>n>=2?PL.자녀2명이상:PL.자녀1명;
+$('chips').innerHTML=CG.map(([g,l])=>`<div class="cg"><h3>${g}</h3><div class="chips">${l.map(([k,t,n])=>`<label class="chip" data-need="${n||''}"><input type="checkbox" id="c_${k}" value="${k}"><span>${t}</span></label>`).join('')}</div></div>`).join('');
+$('dRel').innerHTML=DREL.map((r,i)=>`<option value="${i}" data-need="${r[3]||''}">${esc(r[0])}</option>`).join('');
+const fillProc=()=>{const w=$('iWho').value,v=$('iProc').value;$('iProc').innerHTML=PROC[w].map(p=>`<option value="${esc(p[0])}">${esc(p[1])}</option>`).join('');if(PROC[w].some(p=>p[0]==v))$('iProc').value=v};
+fillProc();
+
+/* 자녀 */
+let kids=[];
+const drawKids=()=>{$('kids').innerHTML=kids.length?kids.map((k,i)=>`<div class="kid"><label class="f" style="margin:0"><span>자녀 ${i+1} 생년월일</span><input type="date" data-k="${i}" value="${k.b}"></label><label class="ck" style="align-self:end"><input type="checkbox" data-d="${i}" ${k.dis?'checked':''}> 장애</label><button type="button" class="x" data-r="${i}" aria-label="자녀 ${i+1} 삭제" style="align-self:end">✕</button><div class="info" id="ki${i}"></div></div>`).join(''):'<p class="note" style="margin:0 0 4px">자녀가 없으면 비워 두세요.</p>'};
+const kinfo=(k,at=REF)=>{const b=pd(k.b);if(!b||b>at)return null;const age=yrs(b,at);const sy=at.getMonth()>=2?at.getFullYear():at.getFullYear()-1;const g=sy-(b.getFullYear()+7)+1;const st=g<1?'미취학':g<=6?`초${g}`:g<=9?`중${g-6}`:g<=12?`고${g-9}`:'고교 졸업 이후';
+const ent=new Date(b.getFullYear()+7,2,1);
+return{b,age,g,st,minor:age<19,dis:k.dis,pre:g<1,leave:age<=PK.최대만나이||g<=PK.최대학년,short:age<=PS.최대만나이||g<=PS.최대학년,
+preEnd:new Date(b.getFullYear()+7,11,31),leaveEnd:add(new Date(Math.max(addY(b,PK.최대만나이+1),new Date(b.getFullYear()+PK.최대학년+7,2,1))),-1),shortEnd:add(new Date(Math.max(addY(b,PS.최대만나이+1),new Date(b.getFullYear()+PS.최대학년+7,2,1))),-1)}};
+
+/* 결과 조립 */
+let G=[],DL=[];
+const grp=(t,p)=>{G.push({t,p,c:[]})};
+const card=o=>G[G.length-1].c.push(o);
+const due=(d,t)=>{if(d)DL.push({d,t})};
+
+const build=()=>{
+G=[];DL=[];
+REF=pd($('ref').value)||new Date();REF=new Date(REF.getFullYear(),REF.getMonth(),REF.getDate());
+const H=pd($('hire').value);const Y=H&&H<=REF?yrs(H,REF):null;const M=H&&H<=REF?mons(H,REF):null;
+const on=k=>$('c_'+k).checked;
+const JAN=new Date(REF.getFullYear(),0,1),FYE=new Date(REF.getFullYear(),11,31);
+const K=kids.map(k=>kinfo(k)).filter(Boolean);
+const preFY=kids.map(k=>kinfo(k,JAN)).filter(k=>k&&k.pre);
+const fyRow=['생성·소멸',`회계연도 기준: 1월 1일 생성, ${fd(FYE)} 소멸(이월 없음)`];
+const parentLeave=()=>({t:'부모휴가',d:`연 ${parentDays(preFY.length)}일`,pay:'유급',off:!preFY.length,rows:[['대상',preFY.length?`올해 1월 1일 기준 취학 전 자녀 ${preFY.length}명`:'올해 1월 1일 기준 취학 전 자녀가 없어요. 올해 태어난 자녀는 내년 1월 1일에 반영돼요'],fyRow,['부부 직원',$('couple').checked?'부부 합산으로 이 일수만 부여돼요':'부부가 모두 직원이면 합산 부여'],['서류','가족관계증명서(최초 1회)']],ref:'지침 5.13'});
+due(FYE,'올해분 연차·부모휴가·가족돌봄휴가·병가 마감');
+kids.forEach((k,i)=>{const n=kinfo(k,REF),el=$('ki'+i);if(el)el.textContent=n?`만 ${n.age}세 · ${n.st} (3월 입학 기준)`:''});
+const minors=K.filter(k=>k.minor||k.pre);
+const paidCare=minors.length?((minors.length>=2||minors.some(k=>k.dis)||$('single').checked)?CL.자녀돌봄유급_가산:CL.자녀돌봄유급):0;
+const m6=M!==null&&M>=M6N;
+const m6txt=H?(m6?`근속 ${M6N}개월 이상 충족`:`근속 ${M6N}개월 미만이라 신청이 거절될 수 있어요(${fd(addM(H,M6N))}부터 충족)`):`입사일을 넣으면 근속 ${M6N}개월 요건을 확인해요`;
+const careLeave=(extra)=>({t:'가족돌봄휴가',d:`연 ${CL.일수}일`,pay:paidCare?`자녀돌봄 ${paidCare}일 유급`:'무급',rows:[['사유','가족의 질병·사고·노령, 자녀 돌봄(휴원·휴교, 학교 행사·상담, 미성년·장애 자녀 진료 동행)'],['사용','일 단위만 가능'],fyRow,['유급',`미성년·장애 자녀를 돌볼 때 연 ${CL.자녀돌봄유급}일, 자녀 2명 이상·장애 자녀·한부모면 연 ${CL.자녀돌봄유급_가산}일(자녀 1인당 아님)`],['서류','가족관계증명서 + (자녀) 가정통신문·휴교 증빙 / (가족) 진단서·진료비 영수증 등']].concat(extra||[]),ref:'지침 5.10'});
+
+/* 상황별 */
+if(on('marry')){grp('결혼','');const self=$('mWho').value=='self',d=pd($('mDate').value),far=$('mFar').checked;
+if(self){const last=d&&add(d,E.본인결혼사용기한일-1);card({t:'결혼 경조사휴가 (본인)',d:far?`${E.본인결혼일수}일 + 최대 ${E.원거리가산일}일`:`${E.본인결혼일수}일`,pay:'유급',rows:[['사용 기간',d?`${fd(d)}부터 ${fd(last)}까지 휴가가 끝나야 해요`:`결혼식일(또는 혼인신고일)부터 ${E.본인결혼사용기한일}일 이내에 끝나야 해요`],['방법','연속 사용이 원칙(토·공휴일로 끊기는 경우만 나눠 쓰기)'],['서류','청첩장 또는 결혼식장 계약서 등'],['신청','ERP 특별휴가 신청']],warn:far?`왕복 8시간 이상 걸리는 곳이면 왕복 소요일을 최대 ${E.원거리가산일}일까지 더할 수 있어요.`:'',ref:'지침 5.1'});due(last,'본인 결혼휴가 마지막 사용일');
+card({t:'가족관계 변동 알리기',d:'',pay:'',rows:[['할 일','주민등록등본 또는 가족관계증명서를 인사총무팀에 메일 제출(배우자 복지포인트 등 반영)']],ref:'매뉴얼 PART 7'})}
+else card({t:'결혼 경조사휴가 (자녀)',d:far?`${E.자녀결혼일수}일 + 최대 ${E.원거리가산일}일`:`${E.자녀결혼일수}일`,pay:'유급',rows:[['사용','결혼일을 포함해 앞뒤로 연속 사용. 토요일 결혼이면 전날 금요일이나 다음 월요일'],['서류','청첩장, 가족관계증명서 등'],['신청','ERP 특별휴가 신청']],ref:'지침 5.1'})}
+
+if(on('death')){grp('가족 사망','');const r=DREL[+$('dRel').value],d=pd($('dDate').value),far=$('dFar').checked;
+if(!r[1])card({off:1,t:'경조사휴가 대상 아님',d:'',pay:'',rows:[['안내','경조사휴가 일수표에 없는 관계예요. 연차를 사용하세요.']],ref:'지침 5.1'});
+else{card({t:`사망 경조사휴가 (${r[0]})`,d:far?`${r[1]}일 + 최대 ${E.원거리가산일}일`:`${r[1]}일`,pay:'유급',rows:[['시작',d?`${fd(d)} 또는 ${fd(add(d,1))}부터 연속 사용`:'사망일 또는 그다음 날부터 연속 사용'],['일수','토·공휴일을 빼고 근무일 기준으로 셈'],['서류','부고장, 사망증명서, 가족관계증명서 등'],['신청','ERP 특별휴가 신청(증빙이 늦으면 신청→취소→증빙 첨부 재신청)']],warn:far?`왕복 8시간 이상 걸리는 곳이면 왕복 소요일을 최대 ${E.원거리가산일}일까지 더할 수 있어요.`:'',ref:'지침 5.1'});
+if(d)due(add(d,1),'사망 경조사휴가 시작 마감');
+if(r[2])card({t:'탈상 휴가',d:`${E.탈상일수}일`,pay:'유급',rows:[['대상','배우자, 본인 및 배우자의 부모'],['신청','ERP 특별휴가 신청']],ref:'지침 5.1 일수표'})}
+card({t:'근조기 전달 출장',d:'',pay:'',rows:[['안내','직원 경조사의 근조기 전달 인원(최대 2명)만 출장 처리돼요. 그 밖의 조문은 근무 후나 개인 연차로']],ref:'지침 Ⅵ'})}
+
+if(on('preg')){const post=$('pStage').value=='post',w=+$('pWeek').value||0,multi=$('pMulti').checked,risk=$('pRisk').checked;
+grp('본인 임신·출산',post?'출산 후 1년 미만 기준이에요.':(w?`임신 ${w}주 기준으로 계산했어요.`:'임신 주수를 넣으면 검진 주기와 단축근무 가능 시기를 계산해요.'));
+if(!post){
+card({t:'모성보호휴가',d:`${R.모성보호휴가일수}일`,pay:'유급',rows:[['사용',`출산 전까지 합산 ${R.모성보호휴가일수}일, 나눠 쓰기 가능`],['서류','임신확인서, 출산예정증명서 등(최초 1회)'],['신청','그룹웨어 휴가 신청 → 부서장 승인']],ref:'지침 5.12'});
+const fq=!w?`${PC.매4주_최대주수}주까지 4주마다, ${PC.매4주_최대주수+1}~${PC.매2주_최대주수}주 2주마다, ${PC.매2주_최대주수+1}주 이상 매주`:w<=PC.매4주_최대주수?'지금은 4주마다 1회':w<=PC.매2주_최대주수?'지금은 2주마다 1회':'지금은 매주 1회';
+card({t:'정기검진휴가',d:'검진마다',pay:'유급',rows:[['주기',fq],['사용','일 단위로만'],['서류','임신확인서(최초 1회), 검진 예약문자 등']],ref:'지침 5.11'});
+const P1=PR.초기주수,P2=PR.후기주수;let sNow=risk||(w&&(w<=P1||w>=P2));let sTxt=risk?'고위험 임신이라 임신 전 기간 사용 가능':!w?`임신 ${P1}주 이내, ${P2}주 이후 사용 가능`:w<=P1?`지금 가능(${P1}주까지, 약 ${fd(add(REF,(P1-w)*7+6))}까지)`:w>=P2?'지금 가능(출산 전날까지)':`지금은 대상 아님. ${P2}주(약 ${fd(add(REF,(P2-w)*7))})부터 다시 가능`;
+if(w&&w>P1&&w<P2&&!risk)due(add(REF,(P2-w)*7),'임신기 근로시간 단축 다시 가능');
+card({off:w&&!sNow,t:'임신기 근로시간 단축',d:`하루 ${PR.하루단축시간}시간`,pay:'유급',rows:[['시기',sTxt],['방식',`출근 ${PR.하루단축시간}시간 늦게, 퇴근 ${PR.하루단축시간}시간 일찍, 또는 각 ${PR.하루단축시간/2}시간`],['신청','개시 3일 전까지 <별표4> 신청서 + 계산 파일 + 진단서(임신주수 명시) 공문 제출'],['보호','임금 삭감 없음, 시간외근무 금지']],ref:'지침 Ⅴ-2.1'});
+const split=risk||$('p40').checked||$('pLoss').checked;
+card({t:'출산전후휴가',d:`${multi?BP.다태아:BP.단태아}일`,pay:'유급',rows:[['배치',multi?`출산 후 ${BP.출산후최소_다태아}일 이상이 되도록`:`출산 후 ${BP.출산후최소_단태아}일 이상이 되도록(미숙아는 ${BP.미숙아}일)`],['나눠 쓰기',split?`해당돼요. 출산 전 언제든 최장 ${multi?BP.분할최장_다태아:BP.분할최장_단태아}일까지 나눠 사용`:'유산·사산 경험, 만 40세 이상, 조산 위험 진단 중 하나면 출산 전 나눠 쓰기 가능'],['서류','임신확인서 또는 출생증명서'],['신청','ERP 출산휴가 신청']],ref:'지침 5.2'});
+card({t:'시간외근무 제한',d:'',pay:'',rows:[['기준','임신 중에는 연장·야간·휴일근무 모두 불가'],['출장','장거리·장기간 출장이 제한될 수 있어요']],ref:'지침 Ⅱ-3, Ⅵ'});
+card({t:'임신축하 선물',d:R.임신축하선물,pay:'',rows:[['신청','임신축하 선물 지급 신청서 + 임신확인서 메일 제출']],ref:'매뉴얼 PART 7'});
+card({t:'육아휴직 (임신 중 사용)',d:'최대 1년',pay:'유급',rows:[['대상','임신 중인 여성 직원도 사용 가능'],['신청','휴직 30일 전까지 휴직원·서약서·증빙 제출'],['참고','휴직 전 연차를 모두 쓰는 것이 원칙']],ref:'지침 Ⅳ-2'})}
+else{
+card({t:'수유시간',d:'하루 2회 × 30분 이상',pay:'유급',rows:[['대상','생후 1년 미만 자녀를 둔 여성 직원']],ref:'매뉴얼 PART 4'});
+card({t:'산후 시간외근무 제한',d:'',pay:'',rows:[['연장근무',R.산후시간외한도],['야간·휴일','불가']],ref:'지침 Ⅱ-3'})}
+card({t:'출산축하금',d:R.출산축하금.요약,pay:'',rows:[['금액',R.출산축하금.금액],['신청','지급 신청서 + 주민등록등본 또는 가족관계증명서 메일 제출']],ref:'매뉴얼 PART 7'})}
+
+if(on('spouse')){const d=pd($('sDue').value);grp('배우자 임신·출산','');
+const st=d&&add(d,-SB.예정일전사용일),en=d&&add(d,SB.출산후사용일-1);
+card({t:'배우자 출산휴가',d:`${SB.일수}일`,pay:'유급',rows:[['사용 기간',d?`${fd(st)}부터 ${fd(en)}까지 (예정일 ${SB.예정일전사용일}일 전 ~ 출산 후 ${SB.출산후사용일}일 이내)`:`출산 예정일 ${SB.예정일전사용일}일 전부터 출산 후 ${SB.출산후사용일}일 이내`],['나눠 쓰기',SB.분할],['주의',`실제 출산일이 예정일과 다르면 출산일 기준 ${SB.출산후사용일}일로 다시 계산하세요`],['서류','임신확인서 또는 출생증명서 + 주민등록등본 또는 가족관계증명서'],['신청','ERP 배우자출산휴가 신청']],ref:'지침 5.3'});
+due(st,'배우자 출산휴가 사용 시작 가능');due(en,'배우자 출산휴가 마지막 사용일');
+card({t:'출산 전 육아휴직',d:'',pay:'유급',off:!$('sRisk').checked,rows:[['조건','임신 중인 배우자에게 유산·조산 등 위험이 있으면 출생 전에도 사용 가능(지침상 남성 직원)'],['신청','휴직 개시 7일 전까지, 진단서 등 증빙 필수']],ref:'지침 Ⅳ-2'});
+card({t:'출산축하금',d:R.출산축하금.요약,pay:'',rows:[['금액',R.출산축하금.금액],['신청','지급 신청서 + 주민등록등본 또는 가족관계증명서 메일 제출']],ref:'매뉴얼 PART 7'})}
+
+if(on('adopt')){const d=pd($('aDate').value);grp('입양','');
+card({t:'입양 경조사휴가',d:`${E.입양일수}일`,pay:'유급',rows:[['요건','「입양특례법」에 따른 입양. 가정법원 허가 또는 입양 신고 후 사용'],['허가 전','입양기관의 아동 인도 확인서류를 붙이면 사용 가능'],['신청','ERP 특별휴가 신청']],ref:'지침 5.1'});
+if(d)card({t:'육아휴직·육아기 단축도 검토',d:'',pay:'',rows:[['안내','자녀 칸에 아이 생년월일을 넣으면 대상 여부와 종료일을 계산해요']],ref:'지침 Ⅳ, Ⅴ'})}
+
+if(on('infert')){const sp=$('iWho').value=='sp',p=PROC[$('iWho').value].find(x=>x[0]==$('iProc').value)||PROC.self[0];grp('난임치료','');
+card({t:sp?'난임치료 동행휴가':'난임치료휴가',d:`시술마다 ${p[2]}일`,pay:'유급',rows:[['시술',p[1]],['날짜',PROCNOTE[p[0]]],['대상',sp?'배우자가 시술받을 때 같은 일수(지침상 남성 직원)':'시술받는 본인'],['주의','의사와 단순 상담만 하는 날은 사용 불가'],['서류','시술 내용이 적힌 진단서 또는 난임치료 시술확인서'],['신청','ERP 특별휴가 신청']],ref:sp?'지침 5.8':'지침 5.7'})}
+
+if(on('loss')){const sp=$('lWho').value=='sp',w=+$('lWeek').value||0,d=pd($('lDate').value);grp('유산·사산','');
+const n=lossN(w);const end=d&&n&&add(d,n-1);
+if(!sp)card({t:'유산·사산휴가',d:n?`최대 ${n}일`:`${R.유산사산[0].일수}~${R.유산사산[R.유산사산.length-1].일수}일`,pay:'유급',rows:[['기준',lossTxt()],['기간',end?`${fd(d)}부터 ${fd(end)}까지`:'유산·사산한 날부터 셈. 늦게 신청하면 그만큼 줄어요'],['계산',w>=R.유산사산_휴일포함주수?'토요일·공휴일 포함해서 부여':`${R.유산사산_휴일포함주수}주 이상부터 토·공휴일 포함`],['서류','유산·사산 진단서 등'],['참고','심한 입덧 등 안정이 필요한 경우는 병가 사용']],ref:'지침 5.5'});
+else card({t:'배우자 유산·사산휴가',d:`${E.배우자유산사산일수}일`,pay:'유급',rows:[['기간',end?`${fd(end)}까지 안에서 ${E.배우자유산사산일수}일`:'배우자의 유산·사산휴가 기간(주수별로 다름) 안에서 사용'],['서류','유산·사산 진단서, 가족관계증명서 등']],ref:'지침 5.6'});
+due(end,sp?'배우자 유산·사산휴가 사용 마감':'유산·사산휴가 종료일')}
+
+if(on('care')){const rel=$('cRel').value,need=$('cNeed').value;grp('가족 돌봄','가족의 질병·사고·노령 때문에 돌봐야 할 때예요.');
+if(rel=='sib')card({off:1,t:'가족돌봄 제도 대상 아님',d:'',pay:'',rows:[['안내','형제자매는 가족돌봄휴가·휴직·단축 대상 가족이 아니에요. 연차나 시차출퇴근제를 활용하세요.'],['대상 가족','조부모·외조부모, 부모(배우자 부모 포함), 배우자, 자녀, 손자녀']],ref:'지침 5.10, Ⅳ-2'});
+else{const L=careLeave(rel=='child'?[]:[['이 경우','자녀가 아닌 가족 돌봄은 무급']]);
+const V={t:'가족돌봄휴직',d:`연 ${R.가족돌봄휴직일수}일`,pay:'무급',rows:[['기간',`회계연도(1. 1.~12. 31.)마다 ${R.가족돌봄휴직일수}일`],['사용','나눠 쓸 때 1회 30일 이상, 휴일 포함해서 계산'],['차감',`올해 쓴 가족돌봄휴가 일수도 ${R.가족돌봄휴직일수}일에 포함`],['신청','휴직 30일 전까지 휴직원·서약서·가족관계증명서·진단서 제출'],['연차','근무일이 80% 미만이면 휴직 기간을 뺀 실근무일로 연차 계산']],ref:'지침 Ⅳ-2'};
+const S={t:'가족돌봄 근로시간 단축',d:R.가족돌봄단축시간,pay:'',off:H&&!m6,rows:[['기간','1년 이내, 연장 사유가 있으면 총 3년까지 1회 연장'],['근속',m6txt],['신청','개시 30일 전까지 <별표6> 신청서 + 의사소견서·진단서·장기요양인정서 등'],['급여','줄어든 시간만큼 비례 지급'],['재신청','종료 다음 날부터 2년 지나야 다시 신청 가능']],ref:'지침 Ⅴ-2.3'};
+const T={t:'시차출퇴근제',d:'6가지 유형',pay:'',rows:[['시간','07:00~16:00부터 10:00~19:00까지 30분 간격'],['신청','최소 1개월 단위, 그룹웨어 유연근무 신청 → 다음 날부터']],ref:'지침 Ⅱ-2'};
+(need=='long'?[V,L,S]:need=='part'?[S,T,L]:[L,V,S]).forEach(card)}}
+
+if(on('kidev')){const why=$('kWhy').value;grp('자녀 행사·진료·휴교',K.length?'':'자녀 생년월일을 넣으면 유급 일수와 대상 여부를 계산해요.');
+const cl=why=='clinic'&&K.length&&!K.some(k=>k.minor||k.dis);
+card(Object.assign(careLeave([['이번 사유',why=='event'?'입학식·졸업식·학예회·운동회·참여수업·학부모 상담 해당. 수능은 학교 행사가 아님(휴교 시는 해당)':why=='clinic'?'미성년 또는 장애 자녀의 진료·건강검진·예방접종 동행만 해당':'방학·재량휴업·휴원·휴교·등원 중지·온라인수업 해당']]),{off:cl}));
+const pre=K.filter(k=>k.pre);
+if(preFY.length||K.some(k=>k.pre))card(parentLeave());
+if(why=='closed'){const el=K.filter(k=>k.leave);card({t:'단기 육아휴직',d:'1주 또는 2주',pay:'유급',off:K.length&&!el.length,rows:[['사용',`회계연도마다 1회, ${R.단기육아휴직}`],['대상',K.length?(el.length?`만 ${PK.최대만나이}세 이하 또는 초${PK.최대학년} 이하 자녀가 있어 가능`:`만 ${PK.최대만나이}세 이하 또는 초${PK.최대학년} 이하 자녀가 없어 대상 아님`):`만 ${PK.최대만나이}세 이하 또는 초${PK.최대학년} 이하 자녀`],['차감','육아휴직 기간에서 빠지지만 분할 횟수는 안 셈']],ref:'지침 Ⅳ-2'})}}
+
+if(on('sick')){const work=$('kType').value=='work',t=+$('kTotal').value||0,lg=$('kLong').checked;grp('본인 질병·부상','');
+if(work)card({t:'공상휴가',d:`연 ${SK.공상일수}일`,pay:'유급',rows:[['요건','업무상 재해로 승인받은 경우만. 승인 전에는 일반병가로 쓰고 승인 후 변경'],['같은 사고',`연도 구분 없이 ${SK.공상일수}일`],['이후','기간이 끝나도 요양이 필요하면 일반병가']],ref:'지침 4'});
+const tier=t<SK.면담기록부_누계일?'1차 병원 진료확인서·진료비 영수증·처방전 중 1개':t<SK.상급병원진단_누계일?'면담기록부 + 1차 병원 진단서(정신건강 질환은 2차 병원)':'면담기록부 + 2~3차 병원 또는 전문병원 진단서';
+card({t:'일반병가',d:`연 ${SK.연간일수}일`,pay:'유급',rows:[['남은 일수',t?`올해 누계 ${t}일 → ${Math.max(0,SK.연간일수-t)}일 남음`:`1월 1일~12월 31일 기준 ${SK.연간일수}일`],['지금 필요한 증빙',tier],[`${SK.면담기록부_누계일}일 이상`,t>=SK.면담기록부_누계일?'신청할 때마다 부서장 면담 + 면담기록부 첨부':`누계 ${SK.면담기록부_누계일}일부터 면담기록부가 필요해요`],['한 번에 7일+',lg?'인사총무팀장 협조 결재, 복귀 시 치료증빙 + 근무가능 소견서 또는 <별표2> 근무가능확인서':'해당 시 인사총무팀장 협조 결재와 복귀 서류가 추가돼요'],['연차 전환','아파서 쓴 연차·외출은 7일 이내 증빙 붙여 병가로 변경 가능(8시간 = 병가 1일)']],warn:t>SK.연간일수?`${SK.연간일수}일을 넘었어요. 남은 연차를 쓰고, 그래도 어렵다면 인병휴직을 검토하세요.`:t>=SK.휴일포함_누계일?`누계가 ${SK.휴일포함_누계일}일 이상이면 주말·공휴일도 병가일수에 들어가요.`:'',ref:'지침 4'});
+card({t:'병가 대신 연차를 쓰는 경우',d:'',pay:'',rows:[['예시','서류 발급용 방문, 피부과·임플란트·사랑니 발치 등 단순 진료, 혈압·당뇨 등 정기검진, 도수치료']],ref:'지침 4-라'});
+card({t:'인병휴직',d:'1년 이내',pay:'무급',rows:[['요건','병가를 다 쓰고도 출근이 어려울 때, 3차 의료기관 진단에 따라 재직 중 1년 이내']],ref:'지침 Ⅳ-2-다'});
+card({t:'가족돌봄 근로시간 단축 (본인 건강)',d:R.가족돌봄단축시간,pay:'',off:H&&!m6,rows:[['사유','본인 질병·부상 치료 중이거나 노동능력이 줄어든 경우(정신건강 포함)'],['근속',m6txt],['신청','개시 30일 전까지 <별표6> 신청서 + 진단서 등']],ref:'지침 Ⅴ-2.3'})}
+
+if(on('study')){grp('학업·자기개발','');
+card({t:'가족돌봄 근로시간 단축 (학업)',d:R.가족돌봄단축시간,pay:'',off:H&&!m6,rows:[['기간','최대 1년(연장 포함)'],['해당','대학(원) 정규과정, 직업능력개발훈련, 자격 취득 과정 등. 독학·취미·회사 주도 훈련은 제외'],['근속',m6txt],['서류','입학증명서·수강증, 없으면 학업계획서 먼저 제출']],ref:'지침 Ⅴ-2.3'});
+card({t:'0.5 & 0.75잡',d:'주 20~38시간',pay:'',rows:[['사유','자기개발·육아·돌봄·원거리 출퇴근 등'],['신청','매월 1일 개시, 전월 25일까지 <별표7> 공문'],['급여','시간 비례, 시간외근무 불가'],['제외','임원, 유기계약직']],ref:'지침 Ⅴ-2.4'});
+card({t:'자기개발휴직',d:'1년 이내',pay:'무급',off:Y!==null&&Y<R.자기개발휴직_필요근속년,rows:[['요건',Y===null?`${R.자기개발휴직_필요근속년}년 이상 근무`:Y>=R.자기개발휴직_필요근속년?`근속 만 ${Y}년으로 충족`:`근속 ${R.자기개발휴직_필요근속년}년 이상 필요(${fd(addY(H,R.자기개발휴직_필요근속년))}부터)`],['심의','자기개발 휴직위원회']],ref:'지침 Ⅳ-2-나'});
+card({t:'학술연구휴직',d:'3년 이내',pay:'무급',rows:[['요건','기관 업무 관련 분야의 해외 유학'],['의무','휴직 기간만큼 의무 복무']],ref:'지침 Ⅳ-2-나'})}
+
+if(on('time')){grp('출퇴근 시간 조정·단축근무','');
+card({t:'시차출퇴근제',d:'6가지 유형',pay:'',rows:[['유형','07:00, 07:30, 08:00, 08:30, 09:30, 10:00 출근(각 9시간 뒤 퇴근)'],['신청','최소 1개월 단위, 그룹웨어 유연근무 신청 → 부서장 → 인사 결재, 다음 날부터']],ref:'지침 Ⅱ-2'});
+card({t:'0.5 & 0.75잡',d:'주 20~38시간',pay:'',rows:[['유형','Ⅰ 주 30시간, Ⅱ 주 20시간, Ⅲ 주 32~38시간'],['신청','매월 1일 개시, 전월 25일까지 <별표7> 공문'],['급여','시간 비례, 복리후생 정상, 시간외근무 불가']],warn:'매뉴얼에는 주 15~38시간으로 나와 있지만 지침은 주 20~38시간이에요.',ref:'지침 Ⅴ-2.4'});
+if($('o55').checked)card({t:'가족돌봄 근로시간 단축 (은퇴 준비)',d:R.가족돌봄단축시간,pay:'',off:H&&!m6,rows:[['요건','만 55세 이상(개시 예정일 기준), 재취업·창업·사회공헌 등'],['근속',m6txt]],ref:'지침 Ⅴ-2.3'})}
+
+if(on('gong')){grp('공가','국가기관 업무 협조나 법령상 의무 이행일 때 받는 유급 휴가예요.');
+R.공가.forEach(g=>card({t:`공가 · ${g[0]}`,d:'필요한 기간',pay:'유급',rows:[['기준',g[1]],['서류','요청 시 통지서·확인서 등 증빙']],ref:'지침 3'}))}
+
+if(on('hday')){const d=pd($('hDate').value),lim=d&&addM(d,R.대체휴무_사용기한개월);grp('휴일근무·해외출장','');
+card({t:'대체휴무',d:'1일 또는 0.5일',pay:'유급',rows:[['휴일 행사','행사 종료 시 1일'],['해외출장','휴일 18시 전 출국 1일(그 외 0.5일), 휴일 귀국 1일, 출장 중 휴일은 별도'],['사용',lim?`다음 정상근무일 원칙, 늦어도 ${fd(lim)}까지(일 단위)`:`다음 정상근무일 원칙, 부득이하면 사유 종료일부터 ${R.대체휴무_사용기한개월}개월 이내(일 단위)`],['절차','사전계획 기안에 대체휴무 계획 반영 + 인사총무팀 협조, 근무 후 대체휴무 부여 협조공문 송부'],['소멸','기한 안에 안 쓰면 자동 소멸']],warn:'주 52시간을 넘지 않게 유의하세요. 휴일근무는 하루 최대 4시간 시간외 인정.',ref:'지침 Ⅱ-5'});
+due(lim,'대체휴무 사용 마감')}
+
+if(on('away')){grp('장기 개인 사유','');
+R.장기휴직.forEach(x=>card({t:x[0],d:x[1],pay:'무급',rows:[['요건',x[2]],['신청','휴직 30일 전까지 휴직원·서약서·증빙 제출']],ref:'지침 Ⅳ-2'}))}
+
+/* 자녀 기반 */
+if(K.length){grp('자녀가 있어서 쓸 수 있는 제도',K.map((k,i)=>`자녀 ${i+1}: 만 ${k.age}세 · ${k.st}`).join(' / '));
+const lv=K.filter(k=>k.leave),sh=K.filter(k=>k.short);
+if(!on('kidev')){if(preFY.length||K.some(k=>k.pre))card(parentLeave());
+if(minors.length)card(careLeave())}
+preFY.forEach(k=>due(k.preEnd,`${k.b.getFullYear()}년생 자녀 부모휴가 마지막 해 마감`));
+card({t:'육아휴직',d:PK.기간,pay:'유급',off:!lv.length,rows:[['대상',lv.length?`만 ${PK.최대만나이}세 이하 또는 초${PK.최대학년} 이하 자녀 ${lv.length}명`:`만 ${PK.최대만나이}세 이하 또는 초${PK.최대학년} 이하 자녀가 없어요`],['나눠 쓰기',PK.분할],['추가 6개월','부모 모두 같은 자녀로 3개월 이상 썼거나, 한부모, 장애아동 부모'],['무급 연장',PK.무급연장],['신청','휴직 30일 전까지 휴직원·서약서·증빙. 휴직 전 연차 소진이 원칙']],warn:'중간에 자녀 나이가 지나도 이미 시작한 휴직은 끝까지 쓸 수 있어요.',ref:'지침 Ⅳ-2'});
+lv.forEach(k=>due(k.leaveEnd,`자녀 ${K.indexOf(k)+1} 육아휴직 대상 끝`));
+card({t:'육아기 근로시간 단축',d:PS.시간,pay:'',off:!sh.length||(H&&!m6),rows:[['대상',sh.length?`만 ${PS.최대만나이}세 이하 또는 초${PS.최대학년} 이하 자녀 ${sh.length}명`:`만 ${PS.최대만나이}세 이하 또는 초${PS.최대학년} 이하 자녀가 없어요`],['기간','1년, 육아휴직 안 쓴 기간을 더해 최대 3년. 나눠 쓰면 1회 1개월 이상'],['근속',m6txt],['급여','시간 비례 + 고용보험 단축급여'],['신청','개시 30일 전까지 <별표5> 신청서 + 주민등록등본']],ref:'지침 Ⅴ-2.2'});
+sh.forEach(k=>due(k.shortEnd,`자녀 ${K.indexOf(k)+1} 육아기 단축 대상 끝`))}
+
+/* 기본 */
+grp('누구나 쓰는 기본 제도',Y===null?'입사일을 넣으면 근속휴가와 당겨쓰기를 계산해요.':`근속 만 ${Y}년 ${M%12}개월 기준이에요.`);
+const T=R.근속휴가;
+const gen=t=>{const a=addY(H,t);return a.getMonth()==0&&a.getDate()==1?a:new Date(a.getFullYear()+1,0,1)};
+if(Y!==null){const cur=[...T].reverse().find(x=>gen(x[0])<=REF),nx=T.find(x=>gen(x[0])>REF);
+const nxG=nx&&gen(nx[0]);
+card({t:'근속휴가',d:cur?`${cur[1]}일`:'아직 없음',pay:'유급',rows:[['지금',cur?`만 ${cur[0]}년 구간, ${fd(gen(cur[0]))}에 생겼어요`:'아직 생긴 근속휴가가 없어요'],['사용 기한',cur?(nxG?`${fd(add(nxG,-1))}까지(다음 근속휴가 생성 전 12월 31일)`:'퇴직 전까지'):'다음 근속휴가 생성 전 12월 31일까지'],['다음',nx?`만 ${nx[0]}년(${fd(addY(H,nx[0]))}) 도달 → ${fd(nxG)}에 ${nx[1]}일 생성`:'최고 구간이에요'],['소멸','기한 안에 안 쓰면 보상 없이 소멸']],warn:'회계연도 기준: 근속 구간에 도달한 뒤 처음 오는 1월 1일에 생기고, 다음 구간 휴가가 생기기 직전 12월 31일에 소멸해요.',ref:'지침 5.9'});
+if(cur&&nxG)due(add(nxG,-1),'근속휴가 사용 마감');if(nxG)due(nxG,`근속휴가 ${nx[1]}일 생성`);
+const Yj=H<=JAN?yrs(H,JAN):-1;const an=Yj>=1?Math.min(R.연차.최대일수,R.연차.기본일수+Math.floor((Yj-1)/2)):0;const svr=R.연차저축.find(x=>an>=x[0]);const sv=svr?svr[1]:0;
+const anTxt=Yj<0?'입사 첫해예요. 매월 만근 시 1일씩 생겨요':Yj==0?'입사 2년차라 작년 근무기간에 비례해 산정돼요(그룹웨어 확인)':`올해 1월 1일에 약 ${an}일 생성`;
+card({t:'연차 생성·저축·당겨쓰기',d:an?`약 ${an}일`:'',pay:'유급',rows:[['올해 연차',anTxt],fyRow,['저축',sv?`올해 미사용분 중 최대 ${sv}일을 내년 12월 31일까지(20% 이내, 못 쓰면 소멸·수당 없음)`:`연차 ${R.연차저축[R.연차저축.length-1][0]}일 이상부터 발생일수의 20% 이내 저축 가능`],['당겨쓰기',Y>=1?`올해 연차를 다 썼다면 내년 연차에서 최대 ${Y>=5?R.연차당겨쓰기.근속5년이상:R.연차당겨쓰기.근속5년미만}일`:`재직 1년(${fd(addY(H,1))})부터 가능`],['단위','30분 단위로 쓰고 시간 단위로 차감(5시간 30분 → 6시간)'],['퇴직 시','당겨쓴 초과분은 연차수당에서 환수'],['서식','<별표3> 연차휴가 이월·저축 요청서(매년 12월 공문으로 취합)']],warn:'연차 일수는 그룹웨어 값이 정확해요. 여기 숫자는 저축 한도 계산용 추정치예요.',ref:'지침 2'});
+if(sv)due(new Date(REF.getFullYear()+1,11,31),'올해 저축한 연차 사용 마감')}
+else card({t:'근속휴가',d:'3~30일',pay:'유급',rows:[['기준',tenureTxt],['생성','근속 구간 도달 후 첫 1월 1일'],['사용 기한','다음 근속휴가 생성 전 12월 31일까지']],ref:'지침 5.9'});
+card({t:'생일·기일 휴가',d:'1일 / 반일',pay:'유급',rows:[['본인 생일','1일, 주민등록상 생일이 있는 달 안에서(양·음력 구분 없음)'],['부모 생일·기일','본인 및 배우자 부모의 생일·기일마다 0.5일, 그 달 안에서. 음력이면 양력으로 바꾼 날짜의 달']],ref:'지침 5.1'});
+card({t:'생리휴가',d:'매월 1일',pay:'무급',rows:[['대상','여성 직원']],ref:'지침 5.4'});
+
+render()};
+
+const render=()=>{
+const all=G.flatMap(g=>g.c),ok=all.filter(c=>!c.off&&c.d);
+$('cnt').innerHTML=`${ok.length}<small>개</small>`;
+const paid=ok.filter(c=>/유급/.test(c.pay)&&!/^무급/.test(c.pay)).length;
+$('sumtxt').textContent=`지금 조건에서 쓸 수 있는 제도예요. 그중 유급 ${paid}개.`;
+$('barTxt').textContent=`쓸 수 있는 제도 ${ok.length}개`;
+const up=DL.filter(x=>x.d>=REF).sort((a,b)=>a.d-b.d).slice(0,6);
+$('dl').innerHTML=up.length?up.map(x=>{const n=Math.round((x.d-REF)/DAY);return`<li><span class="dt">${esc(fd(x.d))}</span><span>${esc(x.t)}</span><span class="dd">${n?'D-'+n:'오늘'}</span></li>`}).join(''):'<li class="empty"><img src="img/think.webp" alt="" width="440" height="460"><span>날짜를 넣으면 기한이 여기에 모여요.</span></li>';
+$('out').innerHTML=G.filter(g=>g.c.length).map(g=>`<div class="grp"><h2>${esc(g.t)}</h2>${g.p?`<p>${esc(g.p)}</p>`:''}<div class="cards">${g.c.map(c=>`<article class="card${c.off?' off':''}"><div class="ch"><h4>${esc(c.t)}</h4>${c.d?`<span class="days">${esc(c.d)}</span>`:''}</div>${c.off?'<span class="bd">지금은 해당 안 됨</span>':''}${c.pay?`<span class="bd${/유급/.test(c.pay)&&!/^무급/.test(c.pay)?' pay':''}">${esc(c.pay)}</span>`:''}<dl>${c.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${c.warn?`<p class="warn">${esc(c.warn)}</p>`:''}${c.ref?`<p class="ref">${esc(c.ref)}</p>`:''}</article>`).join('')}</div></div>`).join('')};
+
+const toText=()=>{let s=`[GBSA 복무 길잡이] 기준일 ${fd(REF)}\n`;G.forEach(g=>{if(!g.c.length)return;s+=`\n■ ${g.t}\n`;g.c.forEach(c=>{s+=`- ${c.t}${c.d?' : '+c.d:''}${c.pay?' ('+c.pay+')':''}${c.off?' [지금은 해당 안 됨]':''}\n`;c.rows.forEach(r=>s+=`   · ${r[0]}: ${r[1]}\n`)})});return s};
+
+const blank=()=>{$('hire').value='';$('ref').value=iso(new Date());$('o55').checked=$('single').checked=$('couple').checked=false;document.querySelectorAll('input[name=mar]').forEach(r=>r.checked=false);kids=[];document.querySelectorAll('#chips input').forEach(i=>i.checked=false);document.querySelectorAll('.sub input').forEach(i=>{if(i.type=='checkbox')i.checked=false;else i.value=''})};
+const sample=()=>{blank();$('hire').value='2021-03-02';kids=[{b:'2020-04-15',dis:false}];$('mar_m').checked=true;$('c_spouse').checked=true;$('sDue').value=iso(add(new Date(),45));$('c_kidev').checked=true;$('kWhy').value='clinic';$('sampleNote').textContent='예시 값: 입사 2021. 3. 2., 기혼, 자녀 1명(2020년생), 배우자 출산 예정, 자녀 진료 동행.'};
+const filt=()=>{const single=document.querySelector('input[name=mar]:checked')?.value=='single',hasK=kids.some(k=>k.b);
+document.querySelectorAll('[data-need]').forEach(el=>{const n=el.dataset.need,h=(n=='m'&&single)||(n=='k'&&!hasK);el.hidden=h;if(el.tagName=='OPTION')el.disabled=h;else if(h){const i=el.querySelector('input');if(i)i.checked=false}});
+document.querySelectorAll('#f select').forEach(se=>{if(se.selectedOptions[0]?.disabled){const o=[...se.options].find(o=>!o.disabled);if(o)se.value=o.value}});
+$('coupleRow').hidden=single;if(single)$('couple').checked=false;fillProc()};
+const sync=()=>{filt();document.querySelectorAll('.sub').forEach(s=>s.hidden=!$('c_'+s.dataset.for).checked);build()};
+
+$('f').addEventListener('input',e=>{const t=e.target;if(t.dataset.k!==undefined)kids[+t.dataset.k].b=t.value;if(t.dataset.d!==undefined)kids[+t.dataset.d].dis=t.checked;if(t.id=='iWho')fillProc();sync()});
+$('f').addEventListener('change',e=>{if(e.target.id=='iWho'){fillProc();sync()}});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('kids').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){kids.splice(+r.dataset.r,1);drawKids();sync()}});
+$('addKid').addEventListener('click',()=>{kids.push({b:'',dis:false});drawKids();sync();const l=document.querySelectorAll('#kids input[type=date]');l[l.length-1]?.focus()});
+$('reset').addEventListener('click',()=>{blank();$('sampleNote').textContent='모두 지웠어요.';drawKids();sync()});
+$('sample').addEventListener('click',()=>{sample();drawKids();sync()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(toText());$('copied').textContent='복사했어요.'}catch(_){$('copied').textContent='복사가 막혀 있어요. 결과를 직접 선택해 복사하세요.'}});
+sample();drawKids();sync();
+
+/* 안내 문구 */
+const TL={"pageTitle": "브라우저 탭에 보이는 이름", "tag": "제목 위 작은 라벨", "title": "큰 제목", "lead": "제목 아래 소개 문구", "notice": "공지 띠(비워 두면 숨김). 예: 2027. 1. 1. 개정 지침 반영 완료", "askTitle": "하단 문의 안내 제목", "askBody": "하단 문의 안내 본문", "contact": "문의처(비워 두면 숨김). 예: 인사총무팀 담당자 (내선 0000)", "footer": "맨 아래 기준·유의사항"};
+const ORIG=Object.assign({},window.SITE_TEXT||{});
+const TX=Object.assign({},ORIG);
+const applyText=()=>{document.querySelectorAll('[data-t]').forEach(el=>{const v=TX[el.dataset.t];if(typeof v!='string')return;el.textContent=v;if(el.dataset.t=='notice'||el.dataset.t=='contact')el.hidden=!v.trim()});if(typeof TX.pageTitle=='string'&&TX.pageTitle.trim())document.title=TX.pageTitle};
+applyText();
+const admFields=()=>{$('admF').innerHTML=Object.keys(TL).map(k=>`<label for="a_${k}">${esc(TL[k])}</label><textarea id="a_${k}" data-k="${k}" rows="${k=='footer'?6:k=='lead'||k=='askBody'?3:1}"></textarea>`).join('');Object.keys(TL).forEach(k=>{$('a_'+k).value=TX[k]??''})};
+const fileText=()=>{let o='/*\n  GBSA 복무 길잡이 · 안내 문구 설정 파일\n  따옴표 안 글자만 고치세요. 줄바꿈은 \\n 으로 써요.\n  사이트 주소 끝에 #admin 을 붙이면 편집 화면이 열려요.\n*/\nwindow.SITE_TEXT = {\n';Object.keys(TL).forEach((k,i,a)=>{o+=`  // ${TL[k]}\n  ${k}: ${JSON.stringify(TX[k]??'')}${i<a.length-1?',':''}\n\n`});return o.trimEnd()+'\n};\n'};
+const admOpen=()=>{const on=location.hash=='#admin';$('adm').hidden=!on;if(on)admFields()};
+$('admF').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){TX[k]=e.target.value;applyText()}});
+$('admCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(fileText());$('admMsg').textContent='복사했어요. site-text.js 내용을 전부 지우고 붙여넣은 뒤 저장하세요.'}catch(_){$('admMsg').textContent='복사가 막혀 있어요. 아래 상자에서 직접 복사하세요.';let t=$('admRaw');if(!t){t=document.createElement('textarea');t.id='admRaw';t.rows=8;t.readOnly=true;t.style.cssText='width:100%;margin-top:8px;font-size:13px';$('adm').appendChild(t)}t.value=fileText();t.select()}});
+$('admReset').addEventListener('click',()=>{Object.assign(TX,ORIG);applyText();admFields();$('admMsg').textContent='처음 값으로 되돌렸어요.'});
+$('admClose').addEventListener('click',()=>{$('adm').hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}});
+window.addEventListener('hashchange',admOpen);admOpen();
+}
+</script>
+</body>
+</html>
