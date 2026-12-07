@@ -232,8 +232,8 @@ button.solid:hover{background:var(--blueDk)}
 </aside>
 <div class="bar" id="bar"><span id="barTxt"></span><a href="#results">결과 보기</a></div>
 
-<script src="site-text.js"></script>
-<script src="rules.js"></script>
+<!-- 규정·문구 파일은 열 때마다 최신본을 받도록 주소 뒤에 시각을 붙여 불러와요 -->
+<script>{const v=Date.now();document.write('<script src="site-text.js?v='+v+'"><\/script><script src="rules.js?v='+v+'"><\/script>')}</script>
 <script>if(!window.RULES){document.body.insertAdjacentHTML('afterbegin','<div role="alert" style="background:#b42318;color:#fff;padding:16px max(4vw,16px);font-size:16px;line-height:1.5"><b>규정 파일(rules.js)을 읽지 못했어요.</b><br>최근 수정에서 따옴표·쉼표·괄호가 지워졌을 수 있어요. GitHub에서 rules.js의 History를 열어 직전 버전으로 되돌려 주세요.</div>');throw new Error('rules.js 오류')}</script>
 <script>
 {
