@@ -35,6 +35,15 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin
 .contact{margin-top:4px;font-weight:500;color:var(--blueDk)}
 [data-t]{white-space:pre-line}
 [data-t][hidden]{display:none!important}
+.links{margin:18px 0 0}
+.golink{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px 10px 18px;border-radius:14px;background:var(--onBlue);color:var(--blueDk);text-decoration:none;box-shadow:0 6px 16px rgba(15,26,51,.18);max-width:100%}
+.golink:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(15,26,51,.24)}
+.golink:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.gl-t{display:flex;flex-direction:column;line-height:1.3}
+.gl-t b{font-size:16px}
+.gl-t small{font-size:13px;color:var(--sub);margin-top:2px}
+.gl-a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--onBlue);font-weight:700;flex:none}
+.golink[hidden]{display:none}
 .notice{display:inline-block;margin:14px 0 0;padding:8px 14px;border-radius:10px;background:var(--onBlue);color:var(--blueDk);font-size:15px;font-weight:500}
 .adm{position:fixed;inset:auto 16px 16px auto;z-index:20;width:min(420px,calc(100vw - 32px));max-height:min(80vh,720px);overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--blue);border-radius:16px;padding:18px;box-shadow:0 16px 40px rgba(15,26,51,.25)}
 .adm[hidden]{display:none}
@@ -119,7 +128,8 @@ button.solid:hover{background:var(--blueDk)}
 <div class="txt"><span class="tag" data-t="tag">경기도경제과학진흥원 복무 안내</span>
 <h1 data-t="title">GBSA 복무 길잡이</h1>
 <p class="lead" data-t="lead">내 조건과 지금 상황을 고르면 쓸 수 있는 휴가·휴직·단축근무를 일수, 사용 기한, 증빙서류까지 정리해 드려요. 입력값은 어디에도 저장되지 않아요.</p>
-<p class="notice" data-t="notice" hidden></p></div>
+<p class="notice" data-t="notice" hidden></p>
+<p class="links"><a class="golink" id="ruleLink" href="https://rule.gbsa.or.kr/lmxsrv/main/main.do" target="_blank" rel="noopener"><span class="gl-t"><b data-t="ruleLabel">규정관리시스템 바로가기</b><small data-t="ruleDesc">복무처리지침 원문과 최신 개정 내용 확인</small></span><span class="gl-a" aria-hidden="true">↗</span></a></p></div>
 <img src="img/wave.webp" alt="손을 흔드는 GBSA 캐릭터" width="405" height="520">
 </div></header>
 
@@ -404,20 +414,22 @@ const T=R.근속휴가;
 const gen=t=>{const a=addY(H,t);return a.getMonth()==0&&a.getDate()==1?a:new Date(a.getFullYear()+1,0,1)};
 if(Y!==null){const cur=[...T].reverse().find(x=>gen(x[0])<=REF),nx=T.find(x=>gen(x[0])>REF);
 const nxG=nx&&gen(nx[0]);
-card({t:'근속휴가',d:cur?`${cur[1]}일`:'아직 없음',pay:'유급',rows:[['지금',cur?`만 ${cur[0]}년 구간, ${fd(gen(cur[0]))}에 생겼어요`:'아직 생긴 근속휴가가 없어요'],['사용 기한',cur?(nxG?`${fd(add(nxG,-1))}까지(다음 근속휴가 생성 전 12월 31일)`:'퇴직 전까지'):'다음 근속휴가 생성 전 12월 31일까지'],['다음',nx?`만 ${nx[0]}년(${fd(addY(H,nx[0]))}) 도달 → ${fd(nxG)}에 ${nx[1]}일 생성`:'최고 구간이에요'],['소멸','기한 안에 안 쓰면 보상 없이 소멸']],warn:'회계연도 기준: 근속 구간에 도달한 뒤 처음 오는 1월 1일에 생기고, 다음 구간 휴가가 생기기 직전 12월 31일에 소멸해요.',ref:'지침 5.9'});
+card({t:'근속휴가',off:!cur,d:cur?`${cur[1]}일`:`${R.근속휴가[0][1]}일 예정`,pay:'유급',rows:[['지금',cur?`만 ${cur[0]}년 구간, ${fd(gen(cur[0]))}에 생겼어요`:'아직 생긴 근속휴가가 없어요'],['사용 기한',cur?(nxG?`${fd(add(nxG,-1))}까지(다음 근속휴가 생성 전 12월 31일)`:'퇴직 전까지'):'다음 근속휴가 생성 전 12월 31일까지'],['다음',nx?`만 ${nx[0]}년(${fd(addY(H,nx[0]))}) 도달 → ${fd(nxG)}에 ${nx[1]}일 생성`:'최고 구간이에요'],['소멸','기한 안에 안 쓰면 보상 없이 소멸']],warn:'회계연도 기준: 근속 구간에 도달한 뒤 처음 오는 1월 1일에 생기고, 다음 구간 휴가가 생기기 직전 12월 31일에 소멸해요.',ref:'지침 5.9'});
 if(cur&&nxG)due(add(nxG,-1),'근속휴가 사용 마감');if(nxG)due(nxG,`근속휴가 ${nx[1]}일 생성`);
 const Yj=H<=JAN?yrs(H,JAN):-1;const an=Yj>=1?Math.min(R.연차.최대일수,R.연차.기본일수+Math.floor((Yj-1)/2)):0;const svr=R.연차저축.find(x=>an>=x[0]);const sv=svr?svr[1]:0;
 const anTxt=Yj<0?'입사 첫해예요. 매월 만근 시 1일씩 생겨요':Yj==0?'입사 2년차라 작년 근무기간에 비례해 산정돼요(그룹웨어 확인)':`올해 1월 1일에 약 ${an}일 생성`;
-card({t:'연차 생성·저축·당겨쓰기',d:an?`약 ${an}일`:'',pay:'유급',rows:[['올해 연차',anTxt],fyRow,['저축',sv?`올해 미사용분 중 최대 ${sv}일을 내년 12월 31일까지(20% 이내, 못 쓰면 소멸·수당 없음)`:`연차 ${R.연차저축[R.연차저축.length-1][0]}일 이상부터 발생일수의 20% 이내 저축 가능`],['당겨쓰기',Y>=1?`올해 연차를 다 썼다면 내년 연차에서 최대 ${Y>=5?R.연차당겨쓰기.근속5년이상:R.연차당겨쓰기.근속5년미만}일`:`재직 1년(${fd(addY(H,1))})부터 가능`],['단위','30분 단위로 쓰고 시간 단위로 차감(5시간 30분 → 6시간)'],['퇴직 시','당겨쓴 초과분은 연차수당에서 환수'],['서식','<별표3> 연차휴가 이월·저축 요청서(매년 12월 공문으로 취합)']],warn:'연차 일수는 그룹웨어 값이 정확해요. 여기 숫자는 저축 한도 계산용 추정치예요.',ref:'지침 2'});
+card({t:'연차',d:an?`약 ${an}일`:Yj<0?'매월 1일':'근무기간 비례',pay:'유급',rows:[['올해 연차',anTxt],fyRow,['단위','30분 단위로 쓰고 시간 단위로 차감(5시간 30분 → 6시간)']],warn:'연차 일수는 그룹웨어 값이 정확해요. 여기 숫자는 추정치예요.',ref:'지침 2'});
+const pullOK=Y>=1;
+card({t:'연차 저축·당겨쓰기',cnt:false,off:!sv&&!pullOK,d:'',pay:'',rows:[['저축',sv?`올해 미사용분 중 최대 ${sv}일을 내년 12월 31일까지(20% 이내, 못 쓰면 소멸·수당 없음)`:Yj<1?'입사 첫해·2년차는 발생일수를 그룹웨어에서 확인한 뒤 20% 이내로 가능 여부를 판단해요':`연차 ${R.연차저축[R.연차저축.length-1][0]}일 이상부터 발생일수의 20% 이내 저축 가능`],['당겨쓰기',pullOK?`올해 연차를 다 썼다면 내년 연차에서 최대 ${Y>=5?R.연차당겨쓰기.근속5년이상:R.연차당겨쓰기.근속5년미만}일`:`재직 1년(${fd(addY(H,1))})부터 가능`],['퇴직 시','당겨쓴 초과분은 연차수당에서 환수'],['서식','<별표3> 연차휴가 이월·저축 요청서(매년 12월 공문으로 취합)']],ref:'지침 2'});
 if(sv)due(new Date(REF.getFullYear()+1,11,31),'올해 저축한 연차 사용 마감')}
 else card({t:'근속휴가',d:'3~30일',pay:'유급',rows:[['기준',tenureTxt],['생성','근속 구간 도달 후 첫 1월 1일'],['사용 기한','다음 근속휴가 생성 전 12월 31일까지']],ref:'지침 5.9'});
 card({t:'생일·기일 휴가',d:'1일 / 반일',pay:'유급',rows:[['본인 생일','1일, 주민등록상 생일이 있는 달 안에서(양·음력 구분 없음)'],['부모 생일·기일','본인 및 배우자 부모의 생일·기일마다 0.5일, 그 달 안에서. 음력이면 양력으로 바꾼 날짜의 달']],ref:'지침 5.1'});
-card({t:'생리휴가',d:'매월 1일',pay:'무급',rows:[['대상','여성 직원']],ref:'지침 5.4'});
+card({t:'생리휴가',cnt:false,d:'매월 1일',pay:'무급',rows:[['대상','여성 직원']],ref:'지침 5.4'});
 
 render()};
 
 const render=()=>{
-const all=G.flatMap(g=>g.c),ok=all.filter(c=>!c.off&&c.d);
+const all=G.flatMap(g=>g.c),ok=all.filter(c=>!c.off&&c.d&&c.cnt!==false);
 $('cnt').innerHTML=`${ok.length}<small>개</small>`;
 const paid=ok.filter(c=>/유급/.test(c.pay)&&!/^무급/.test(c.pay)).length;
 $('sumtxt').textContent=`지금 조건에서 쓸 수 있는 제도예요. 그중 유급 ${paid}개.`;
@@ -447,12 +459,13 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 sample();drawKids();sync();
 
 /* 안내 문구 */
-const TL={"pageTitle": "브라우저 탭에 보이는 이름", "tag": "제목 위 작은 라벨", "title": "큰 제목", "lead": "제목 아래 소개 문구", "notice": "공지 띠(비워 두면 숨김). 예: 2027. 1. 1. 개정 지침 반영 완료", "askTitle": "하단 문의 안내 제목", "askBody": "하단 문의 안내 본문", "contact": "문의처(비워 두면 숨김). 예: 인사총무팀 담당자 (내선 0000)", "footer": "맨 아래 기준·유의사항"};
-const ORIG=Object.assign({},window.SITE_TEXT||{});
+const TL={"pageTitle": "브라우저 탭에 보이는 이름", "tag": "제목 위 작은 라벨", "title": "큰 제목", "lead": "제목 아래 소개 문구", "notice": "공지 띠(비워 두면 숨김). 예: 2027. 1. 1. 개정 지침 반영 완료", "ruleLabel": "규정관리시스템 버튼 이름(비워 두면 버튼 숨김)", "ruleDesc": "규정관리시스템 버튼 아래 설명(비워 두면 숨김)", "ruleUrl": "규정관리시스템 주소(https://로 시작)", "askTitle": "하단 문의 안내 제목", "askBody": "하단 문의 안내 본문", "contact": "문의처(비워 두면 숨김). 예: 인사총무팀 담당자 (내선 0000)", "footer": "맨 아래 기준·유의사항"};
+const DEF={pageTitle:document.title,ruleUrl:$('ruleLink').getAttribute('href')};document.querySelectorAll('[data-t]').forEach(el=>{DEF[el.dataset.t]=el.textContent});
+const ORIG=Object.assign(DEF,window.SITE_TEXT||{});
 const TX=Object.assign({},ORIG);
-const applyText=()=>{document.querySelectorAll('[data-t]').forEach(el=>{const v=TX[el.dataset.t];if(typeof v!='string')return;el.textContent=v;if(el.dataset.t=='notice'||el.dataset.t=='contact')el.hidden=!v.trim()});if(typeof TX.pageTitle=='string'&&TX.pageTitle.trim())document.title=TX.pageTitle};
+const applyText=()=>{document.querySelectorAll('[data-t]').forEach(el=>{const v=TX[el.dataset.t];if(typeof v!='string')return;el.textContent=v;if(['notice','contact','ruleDesc'].includes(el.dataset.t))el.hidden=!v.trim()});{const a=$('ruleLink'),u=typeof TX.ruleUrl=='string'?TX.ruleUrl.trim():a.getAttribute('href'),l=typeof TX.ruleLabel=='string'?TX.ruleLabel.trim():'x';if(/^https?:\/\//i.test(u))a.href=u;a.hidden=!l||!/^https?:\/\//i.test(u);a.closest('.links').hidden=a.hidden}if(typeof TX.pageTitle=='string'&&TX.pageTitle.trim())document.title=TX.pageTitle};
 applyText();
-const admFields=()=>{$('admF').innerHTML=Object.keys(TL).map(k=>`<label for="a_${k}">${esc(TL[k])}</label><textarea id="a_${k}" data-k="${k}" rows="${k=='footer'?6:k=='lead'||k=='askBody'?3:1}"></textarea>`).join('');Object.keys(TL).forEach(k=>{$('a_'+k).value=TX[k]??''})};
+const admFields=()=>{$('admF').innerHTML=Object.keys(TL).map(k=>`<label for="a_${k}">${esc(TL[k])}</label><textarea id="a_${k}" data-k="${k}" rows="${k=='footer'?6:k=='lead'||k=='askBody'||k=='ruleUrl'?2:1}"></textarea>`).join('');Object.keys(TL).forEach(k=>{$('a_'+k).value=TX[k]??''})};
 const fileText=()=>{let o='/*\n  GBSA 복무 길잡이 · 안내 문구 설정 파일\n  따옴표 안 글자만 고치세요. 줄바꿈은 \\n 으로 써요.\n  사이트 주소 끝에 #admin 을 붙이면 편집 화면이 열려요.\n*/\nwindow.SITE_TEXT = {\n';Object.keys(TL).forEach((k,i,a)=>{o+=`  // ${TL[k]}\n  ${k}: ${JSON.stringify(TX[k]??'')}${i<a.length-1?',':''}\n\n`});return o.trimEnd()+'\n};\n'};
 const admOpen=()=>{const on=location.hash=='#admin';$('adm').hidden=!on;if(on)admFields()};
 $('admF').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){TX[k]=e.target.value;applyText()}});
