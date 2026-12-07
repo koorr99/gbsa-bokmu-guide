@@ -141,6 +141,8 @@ button.solid:hover{background:var(--blueDk)}
 <label class="f"><span>입사일</span><input type="date" id="hire"></label>
 <label class="f"><span>기준일</span><input type="date" id="ref"></label>
 </div>
+<label class="ck" id="remRow" hidden><input type="checkbox" id="rem" checked> 이 기기에 입사일 기억하기</label>
+<p class="note" id="remNote" hidden style="margin:0 0 8px">이 브라우저에만 저장돼요. 공용 PC라면 체크를 해제하세요.</p>
 <div class="f" style="margin-bottom:6px"><span style="display:block;font-size:14px;color:var(--sub);margin-bottom:6px">혼인 상태</span>
 <div class="chips" role="radiogroup" aria-label="혼인 상태"><label class="chip"><input type="radio" name="mar" id="mar_s" value="single"><span>미혼</span></label><label class="chip"><input type="radio" name="mar" id="mar_m" value="married"><span>기혼</span></label></div></div>
 <label class="ck"><input type="checkbox" id="o55"> 만 55세 이상이에요</label>
@@ -453,10 +455,20 @@ $('f').addEventListener('change',e=>{if(e.target.id=='iWho'){fillProc();sync()}}
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('kids').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){kids.splice(+r.dataset.r,1);drawKids();sync()}});
 $('addKid').addEventListener('click',()=>{kids.push({b:'',dis:false});drawKids();sync();const l=document.querySelectorAll('#kids input[type=date]');l[l.length-1]?.focus()});
-$('reset').addEventListener('click',()=>{blank();$('sampleNote').textContent='모두 지웠어요.';drawKids();sync()});
+$('reset').addEventListener('click',()=>{blank();saveHire();$('sampleNote').textContent='모두 지웠어요.';drawKids();sync()});
 $('sample').addEventListener('click',()=>{sample();drawKids();sync()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(toText());$('copied').textContent='복사했어요.'}catch(_){$('copied').textContent='복사가 막혀 있어요. 결과를 직접 선택해 복사하세요.'}});
-sample();drawKids();sync();
+/* 입사일 기억 (이 기기 브라우저에만 저장) */
+const HK='gbsa-bokmu-hire';let store=null;
+try{const t='__t';localStorage.setItem(t,'1');localStorage.removeItem(t);store=localStorage}catch(_){}
+const saveHire=()=>{if(!store)return;try{const v=$('hire').value;if($('rem').checked&&v)store.setItem(HK,v);else store.removeItem(HK)}catch(_){}};
+if(store){$('remRow').hidden=false;$('remNote').hidden=false}
+$('hire').addEventListener('change',saveHire);
+$('rem').addEventListener('change',saveHire);
+let savedHire=null;try{savedHire=store&&store.getItem(HK)}catch(_){}
+if(savedHire&&/^\d{4}-\d{2}-\d{2}$/.test(savedHire)){blank();$('hire').value=savedHire;$('sampleNote').textContent='저장된 입사일을 불러왔어요. 상황을 골라 보세요.'}
+else sample();
+drawKids();sync();
 
 /* 안내 문구 */
 const TL={"pageTitle": "브라우저 탭에 보이는 이름", "tag": "제목 위 작은 라벨", "title": "큰 제목", "lead": "제목 아래 소개 문구", "notice": "공지 띠(비워 두면 숨김). 예: 2027. 1. 1. 개정 지침 반영 완료", "ruleLabel": "규정관리시스템 버튼 이름(비워 두면 버튼 숨김)", "ruleDesc": "규정관리시스템 버튼 아래 설명(비워 두면 숨김)", "ruleUrl": "규정관리시스템 주소(https://로 시작)", "askTitle": "하단 문의 안내 제목", "askBody": "하단 문의 안내 본문", "contact": "문의처(비워 두면 숨김). 예: 인사총무팀 담당자 (내선 0000)", "footer": "맨 아래 기준·유의사항"};
