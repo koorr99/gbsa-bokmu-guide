@@ -39,10 +39,10 @@ window.SITE_TEXT = {
   ruleUrl: "https://rule.gbsa.or.kr/lmxsrv/main/main.do",
 
   // 하단 문의 안내 제목
-  askTitle: "헷갈리면 인사총무팀에 물어보세요.",
+  askTitle: "이 사이트는 참고용 입니다.",
 
   // 하단 문의 안내 본문
-  askBody: "인사총무팀 복무 담당자에게 문의해주세요.",
+  askBody: "자세한 내용은 인사총무팀 복무 담당자에게 문의해주세요.",
 
   // 문의처(비워 두면 숨김). 예: 인사총무팀 담당자 (내선 0000)
   contact: "",
